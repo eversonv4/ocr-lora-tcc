@@ -1,0 +1,10 @@
+# Instale o torch separado, escolhendo CPU ou CUDA (ver README).
+transformers>=4.49
+accelerate>=0.30
+pillow>=10.0
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+sympy>=1.12
+antlr4-python3-runtime==4.11

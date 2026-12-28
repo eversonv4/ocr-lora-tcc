@@ -1,0 +1,39 @@
+# Versões exatas do ambiente que produziu os resultados do trabalho.
+# Alvo: Google Colab Pro+ com GPU NVIDIA A100 e Python 3.13.
+#
+# O PyTorch não está fixado aqui porque no Colab ele já vem instalado e
+# compilado para a GPU da máquina. Fora do Colab, instale-o primeiro,
+# escolhendo a variante CUDA correspondente, e só então rode este arquivo.
+# A execução deste trabalho usou torch com CUDA 12.
+
+# --- treinamento e inferência -------------------------------------------
+ms-swift==4.5.3
+transformers==5.16.1
+peft==0.20.0
+accelerate>=0.30
+
+# O ms-swift 4.5.3 arrasta uma versão de torchao que conflita com o PyTorch
+# do Colab e quebra a importação do swift. Desinstale depois de instalar:
+#     pip uninstall -y torchao
+
+# --- métricas -------------------------------------------------------------
+rapidfuzz>=3.0
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+
+# --- avaliação simbólica --------------------------------------------------
+sympy>=1.12
+# Versão obrigatória. Com a 4.13, que é o padrão do pip, o analisador de
+# LaTeX do SymPy falha na importação.
+antlr4-python3-runtime==4.11
+
+# --- comparação com OCR genérico ------------------------------------------
+pytesseract>=0.3.10
+easyocr>=1.7
+# Requer também o binário do sistema:
+#     apt-get install -y tesseract-ocr tesseract-ocr-eng
+
+# --- renderização de imagens e figuras ------------------------------------
+pillow>=10.0
+matplotlib>=3.8
